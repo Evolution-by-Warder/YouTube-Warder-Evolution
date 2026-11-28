@@ -3,15 +3,15 @@
   "product": "YouTube Warder Evolution",
   "channel": "stable",
   "release": {
-    "version": "1.0.8",
-    "tag": "youtube-warder-v1.0.8",
-    "url": "https://github.com/Evolution-by-Warder/YouTube-Warder-Evolution/releases/download/youtube-warder-v1.0.8/enigma2-plugin-extensions-youtube-warder-evolution_1.0.8_all.ipk",
-    "sha256": "ab154d551427855495f88de15a23bbc61f09fd7191abd7f8e0419154a8de7b20",
+    "version": "1.0.9",
+    "tag": "youtube-warder-v1.0.9",
+    "url": "https://github.com/Evolution-by-Warder/YouTube-Warder-Evolution/releases/download/youtube-warder-v1.0.9/enigma2-plugin-extensions-youtube-warder-evolution_1.0.9_all.ipk",
+    "sha256": "287ebf1c1c0451c8dcfc16bdfec96d2f33ad42c2ce01ef8ebb1a902982108fc6",
     "warder_signature": {
-      "manifest_b64": "eyJiYWxpayI6ImVuaWdtYTItcGx1Z2luLWV4dGVuc2lvbnMteW91dHViZS13YXJkZXItZXZvbHV0aW9uIiwiY29tbWl0IjoiOGExMWQxYjM3NDNlYmRlZjlhMmI3ZTg4ZDg4NTA4MzlhMDMwZmE5NyIsImthbmFsIjoic3RhYmxlIiwicHJvamVrdCI6IkV2b2x1dGlvbi1ieS1XYXJkZXIvWW91VHViZS1XYXJkZXItRXZvbHV0aW9uIiwic2NoZW1hIjoxLCJzaGEyNTYiOiJhYjE1NGQ1NTE0Mjc4NTU0OTVmODhkZTE1YTIzYmJjNjFmMDlmZDcxOTFhYmQ3ZjhlMDQxOTE1NGE4ZGU3YjIwIiwidmVyemlhIjoiMS4wLjgiLCJ2ZXJ6aWFfYmFsaWthIjoiMS4wLjgifQo=",
-      "podpis_b64": "RvQ5n3nGwYtzMjPO2xEr4hoealWOvXcDUl2fKLafnC4J39sbEjo7PoXpHa7K3AjJL83HWJJSCNf7UngyDENGCw=="
+      "manifest_b64": "eyJiYWxpayI6ImVuaWdtYTItcGx1Z2luLWV4dGVuc2lvbnMteW91dHViZS13YXJkZXItZXZvbHV0aW9uIiwiY29tbWl0IjoiYzEwZDRhMGU0MTQxMTk5ZTVhYzYyYmQ3ZjM2OWU5MzQ4NDZiZjE0OCIsImthbmFsIjoic3RhYmxlIiwicHJvamVrdCI6IkV2b2x1dGlvbi1ieS1XYXJkZXIvWW91VHViZS1XYXJkZXItRXZvbHV0aW9uIiwic2NoZW1hIjoxLCJzaGEyNTYiOiIyODdlYmYxYzFjMDQ1MWM4ZGNmYzE2YmRmZWM5NmQyZjMzYWQ0MmMyY2UwMWVmOGViYjFhOTAyOTgyMTA4ZmM2IiwidmVyemlhIjoiMS4wLjkiLCJ2ZXJ6aWFfYmFsaWthIjoiMS4wLjkifQo=",
+      "podpis_b64": "ABVobWJbl7t0DOVi12iHTsFadsajrzHJqkkmMHrZMi6oHQv6VWq6U6zdm5F/vtppsGRMcQb1uCfjZrNgJ+EIBA=="
     },
-    "bytes": 11455640,
-    "notes": "Fixed compatibility with MIPS32 receivers."
+    "bytes": 11456928,
+    "notes": "Fixed a startup crash in the system keyboard on OpenATV 8.0."
   }
 }
