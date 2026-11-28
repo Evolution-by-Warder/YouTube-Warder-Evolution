@@ -3,15 +3,38 @@
   "product": "YouTube Warder Evolution",
   "channel": "stable",
   "release": {
-    "version": "1.0.9",
-    "tag": "youtube-warder-v1.0.9",
-    "url": "https://github.com/Evolution-by-Warder/YouTube-Warder-Evolution/releases/download/youtube-warder-v1.0.9/enigma2-plugin-extensions-youtube-warder-evolution_1.0.9_all.ipk",
-    "sha256": "287ebf1c1c0451c8dcfc16bdfec96d2f33ad42c2ce01ef8ebb1a902982108fc6",
+    "version": "1.0.10",
+    "tag": "youtube-warder-v1.0.10",
+    "url": "https://github.com/Evolution-by-Warder/YouTube-Warder-Evolution/releases/download/youtube-warder-v1.0.10/enigma2-plugin-extensions-youtube-warder-evolution_1.0.10_all.ipk",
+    "sha256": "e0ff4f82ee24fb6ac629456e29148b5906d6bc25baad22b75517a9d2658d2e69",
     "warder_signature": {
-      "manifest_b64": "eyJiYWxpayI6ImVuaWdtYTItcGx1Z2luLWV4dGVuc2lvbnMteW91dHViZS13YXJkZXItZXZvbHV0aW9uIiwiY29tbWl0IjoiYzEwZDRhMGU0MTQxMTk5ZTVhYzYyYmQ3ZjM2OWU5MzQ4NDZiZjE0OCIsImthbmFsIjoic3RhYmxlIiwicHJvamVrdCI6IkV2b2x1dGlvbi1ieS1XYXJkZXIvWW91VHViZS1XYXJkZXItRXZvbHV0aW9uIiwic2NoZW1hIjoxLCJzaGEyNTYiOiIyODdlYmYxYzFjMDQ1MWM4ZGNmYzE2YmRmZWM5NmQyZjMzYWQ0MmMyY2UwMWVmOGViYjFhOTAyOTgyMTA4ZmM2IiwidmVyemlhIjoiMS4wLjkiLCJ2ZXJ6aWFfYmFsaWthIjoiMS4wLjkifQo=",
-      "podpis_b64": "ABVobWJbl7t0DOVi12iHTsFadsajrzHJqkkmMHrZMi6oHQv6VWq6U6zdm5F/vtppsGRMcQb1uCfjZrNgJ+EIBA=="
+      "manifest_b64": "eyJiYWxpayI6ImVuaWdtYTItcGx1Z2luLWV4dGVuc2lvbnMteW91dHViZS13YXJkZXItZXZvbHV0aW9uIiwiY29tbWl0IjoiOGYzZDg2NzI5NmE2YmFlYTUyMDVjNmI1Y2IzODAzZTYxMjg4OTU3ZCIsImthbmFsIjoic3RhYmxlIiwicHJvamVrdCI6IkV2b2x1dGlvbi1ieS1XYXJkZXIvWW91VHViZS1XYXJkZXItRXZvbHV0aW9uIiwic2NoZW1hIjoxLCJzaGEyNTYiOiJlMGZmNGY4MmVlMjRmYjZhYzYyOTQ1NmUyOTE0OGI1OTA2ZDZiYzI1YmFhZDIyYjc1NTE3YTlkMjY1OGQyZTY5IiwidmVyemlhIjoiMS4wLjEwIiwidmVyemlhX2JhbGlrYSI6IjEuMC4xMCJ9Cg==",
+      "podpis_b64": "t495Va7WJnZYwv9owhJXHcyfyrUC7e0Le7A5w2VrM8Xr/Z+GWUqxierKN3sU7MMZaqOc5TkGvRj2ukIBr6y8BQ=="
     },
-    "bytes": 11456928,
-    "notes": "Fixed a startup crash in the system keyboard on OpenATV 8.0."
+    "bytes": 11220472,
+    "notes": "Recovering an interrupted YouTube Warder Evolution installation preserves your favourites and history.",
+    "notes_i18n": {
+      "sk": "Pri obnove inštalácie pluginu YouTube Warder Evolution sa zachovajú obľúbené položky aj história.",
+      "en": "Recovering an interrupted YouTube Warder Evolution installation preserves your favourites and history.",
+      "de": "Bei der Wiederherstellung einer unterbrochenen Installation von YouTube Warder Evolution bleiben Ihre Favoriten und Ihr Verlauf erhalten.",
+      "ru": "При восстановлении прерванной установки YouTube Warder Evolution сохраняются избранное и история.",
+      "al": "Kur rikuperoni një instalim të ndërprerë të YouTube Warder Evolution, të preferuarat dhe historiku ruhen.",
+      "cs": "Při obnově přerušené instalace pluginu YouTube Warder Evolution se zachovají oblíbené položky i historie.",
+      "el": "Κατά την επαναφορά μιας εγκατάστασης του YouTube Warder Evolution που διακόπηκε, διατηρούνται τα αγαπημένα και το ιστορικό σας.",
+      "es": "Al recuperar una instalación interrumpida de YouTube Warder Evolution, se conservan los favoritos y el historial.",
+      "et": "Lisandmooduli YouTube Warder Evolution katkenud paigalduse taastamisel säilivad lemmikud ja ajalugu.",
+      "fa": "با بازیابی نصب نیمه‌تمام YouTube Warder Evolution، موارد دلخواه و سابقهٔ شما حفظ می‌شوند.",
+      "fr": "La reprise d’une installation interrompue de YouTube Warder Evolution conserve vos favoris et votre historique.",
+      "hu": "A YouTube Warder Evolution megszakadt telepítésének helyreállításakor a kedvencek és az előzmények megmaradnak.",
+      "it": "Quando ripristini un’installazione interrotta di YouTube Warder Evolution, i preferiti e la cronologia vengono conservati.",
+      "lt": "Atkuriant nutrūkusį „YouTube Warder Evolution“ diegimą, išsaugomi parankiniai ir istorija.",
+      "nl": "Bij het herstellen van een onderbroken installatie van YouTube Warder Evolution blijven uw favorieten en geschiedenis behouden.",
+      "pl": "Podczas przywracania przerwanej instalacji wtyczki YouTube Warder Evolution ulubione i historia zostają zachowane.",
+      "pt": "Ao recuperar uma instalação interrompida do YouTube Warder Evolution, os favoritos e o histórico são preservados.",
+      "ro": "La reluarea unei instalări întrerupte a extensiei YouTube Warder Evolution, favoritele și istoricul se păstrează.",
+      "tr": "Yarıda kalan YouTube Warder Evolution kurulumu kurtarıldığında favorileriniz ve geçmişiniz korunur.",
+      "uk": "Під час відновлення перерваного встановлення YouTube Warder Evolution зберігаються обране та історія.",
+      "zh": "恢复中断的 YouTube Warder Evolution 安装时，会保留您的收藏和历史记录。"
+    }
   }
 }
