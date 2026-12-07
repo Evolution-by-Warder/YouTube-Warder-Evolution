@@ -3,15 +3,38 @@
   "product": "YouTube Warder Evolution",
   "channel": "stable",
   "release": {
-    "version": "1.0.5",
-    "tag": "youtube-warder-v1.0.5",
-    "url": "https://github.com/Evolution-by-Warder/YouTube-Warder-Evolution/releases/download/youtube-warder-v1.0.5/enigma2-plugin-extensions-youtube-warder-evolution_1.0.5_all.ipk",
-    "sha256": "b10f8d368009ddedce4147042f244a582d2f7e2df4a9603f42263665e15be778",
+    "version": "1.0.19",
+    "tag": "youtube-warder-v1.0.19",
+    "url": "https://github.com/Evolution-by-Warder/YouTube-Warder-Evolution/releases/download/youtube-warder-v1.0.19/enigma2-plugin-extensions-youtube-warder-evolution_1.0.19_all.ipk",
+    "sha256": "a5bbf7c5fd001abeb548f06f1d1f6f6b55de16263352b8f517f23dcc673a0581",
     "warder_signature": {
-      "manifest_b64": "eyJiYWxpayI6ImVuaWdtYTItcGx1Z2luLWV4dGVuc2lvbnMteW91dHViZS13YXJkZXItZXZvbHV0aW9uIiwiY29tbWl0IjoiNTc0YmZhMDIwZGI4ZDQ3MmUzNDg5MzdlYmQ2MjNhOTZhMTg1Y2JjNiIsImthbmFsIjoic3RhYmxlIiwicHJvamVrdCI6IkV2b2x1dGlvbi1ieS1XYXJkZXIvWW91VHViZS1XYXJkZXItRXZvbHV0aW9uIiwic2NoZW1hIjoxLCJzaGEyNTYiOiJiMTBmOGQzNjgwMDlkZGVkY2U0MTQ3MDQyZjI0NGE1ODJkMmY3ZTJkZjRhOTYwM2Y0MjI2MzY2NWUxNWJlNzc4IiwidmVyemlhIjoiMS4wLjUiLCJ2ZXJ6aWFfYmFsaWthIjoiMS4wLjUifQo=",
-      "podpis_b64": "dVZGS+uWgvu11rRVYH7GauYlj5lG/arB7Voufdn8zz0zHMgAsvFvoXvy1Prm9cRwiZDhupUMmbrWSCKd4s61Cw=="
+      "manifest_b64": "eyJiYWxpayI6ImVuaWdtYTItcGx1Z2luLWV4dGVuc2lvbnMteW91dHViZS13YXJkZXItZXZvbHV0aW9uIiwiY29tbWl0IjoiODAyZGIxZDZkOTVhNWViNmE2ODZiZjcyMWY4YTk4Nzk3MWY1NTlkZiIsImthbmFsIjoic3RhYmxlIiwicHJvamVrdCI6IkV2b2x1dGlvbi1ieS1XYXJkZXIvWW91VHViZS1XYXJkZXItRXZvbHV0aW9uIiwic2NoZW1hIjoxLCJzaGEyNTYiOiJhNWJiZjdjNWZkMDAxYWJlYjU0OGYwNmYxZDFmNmY2YjU1ZGUxNjI2MzM1MmI4ZjUxN2YyM2RjYzY3M2EwNTgxIiwidmVyemlhIjoiMS4wLjE5IiwidmVyemlhX2JhbGlrYSI6IjEuMC4xOSJ9Cg==",
+      "podpis_b64": "geKfzpayejwAowgo/nmgRM/DWAY94JtoISDOkUy8v+6818c9DU2WDRxtid0v4Oh3OGyM1KNLCiprNY3fO4DzAQ=="
     },
-    "bytes": 749596,
-    "notes": "Kompatibilný aktualizátor pre prechod z 1.0.4 na natívne vydanie."
+    "bytes": 845868,
+    "notes": "Warder Simple with a smaller universal package.",
+    "notes_i18n": {
+      "al": "Version i verifikuar në marrës fizikë.",
+      "cs": "Verze ověřená na fyzických přijímačích.",
+      "de": "Warder Simple mit kleinerem Universalpaket.",
+      "el": "Έκδοση που δοκιμάστηκε σε πραγματικούς δέκτες.",
+      "en": "Warder Simple with a smaller universal package.",
+      "es": "Versión verificada en receptores físicos.",
+      "et": "Füüsilistel vastuvõtjatel kontrollitud versioon.",
+      "fa": "نسخهٔ آزمایش‌شده روی گیرنده‌های واقعی.",
+      "fr": "Version vérifiée sur des récepteurs physiques.",
+      "hu": "Valódi vevőkészülékeken ellenőrzött verzió.",
+      "it": "Versione verificata su ricevitori fisici.",
+      "lt": "Versija patikrinta fiziniuose imtuvuose.",
+      "nl": "Versie getest op fysieke ontvangers.",
+      "pl": "Wersja sprawdzona na fizycznych odbiornikach.",
+      "pt": "Versão verificada em recetores físicos.",
+      "ro": "Versiune verificată pe receptoare fizice.",
+      "ru": "Warder Simple с уменьшенным универсальным пакетом.",
+      "sk": "Warder Simple s menším univerzálnym balíkom.",
+      "tr": "Fiziksel alıcılarda doğrulanmış sürüm.",
+      "uk": "Версію перевірено на фізичних приймачах.",
+      "zh": "此版本已在实体接收机上验证。"
+    }
   }
 }
