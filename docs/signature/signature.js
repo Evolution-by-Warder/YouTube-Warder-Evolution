@@ -60,7 +60,10 @@
       const url = new URL(original, location.href);
       if (!['http:', 'https:'].includes(url.protocol) || url.origin !== directory.origin ||
           new URL('.', url).pathname !== directory.pathname ||
-          !portalPages.has(url.pathname.split('/').pop()) || url.searchParams.has('lang')) continue;
+          !portalPages.has(url.pathname.split('/').pop())) continue;
+      // The orbit copies its product hrefs from cards after initial localisation.
+      // Unlike authored language links, those copies must follow the selector.
+      if (url.searchParams.has('lang') && !anchor.matches('.planet-link:not(.community-planet)')) continue;
       if (!linkedLanguage && !originalLinks.has(anchor)) continue;
       originalLinks.set(anchor, original);
       if (linkedLanguage) url.searchParams.set('lang', linkedLanguage);
