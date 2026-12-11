@@ -6,6 +6,26 @@
   const choice = document.querySelector('#lang');
   const menu = document.querySelector('.navtoggle');
   const mast = document.querySelector('.mast');
+  // Keep the homepage anchor navigation in sync with direct links and browser history.
+  if (document.body.classList.contains('home-page')) {
+    const links = Array.from(document.querySelectorAll('#navigation a.navlink'));
+    const home = links.find(link => link.getAttribute('href') === 'index.html');
+    const syncCurrentSection = () => {
+      const current = links.find(link => {
+        const href = link.getAttribute('href');
+        return href.startsWith('#') && href === window.location.hash;
+      }) || home;
+      for (const link of links) {
+        const active = link === current;
+        link.classList.toggle('current', active);
+        if (active) link.setAttribute('aria-current', link === home ? 'page' : 'location');
+        else link.removeAttribute('aria-current');
+      }
+    };
+    syncCurrentSection();
+    window.addEventListener('hashchange', syncCurrentSection);
+    window.addEventListener('pageshow', syncCurrentSection);
+  }
   let locale = 'sk';
   try {
     const saved = localStorage.getItem('warder-language');
