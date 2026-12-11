@@ -26,11 +26,47 @@
     window.addEventListener('hashchange', syncCurrentSection);
     window.addEventListener('pageshow', syncCurrentSection);
   }
-  let locale = 'sk';
-  try {
-    const saved = localStorage.getItem('warder-language');
-    if (langs.includes(saved)) locale = saved;
-  } catch {}
+  const languageKey = 'warder-language';
+  const fallback = 'en';
+  const normalize = value => String(value || '').trim().toLowerCase().split(/[-_]/)[0];
+  const supported = value => {
+    const code = normalize(value);
+    return langs.includes(code) ? code : null;
+  };
+  let linkedLanguage = supported(new URL(location.href).searchParams.get('lang'));
+  function preferredLanguage() {
+    if (linkedLanguage) return linkedLanguage;
+    try {
+      const saved = supported(localStorage.getItem(languageKey));
+      if (saved) return saved;
+    } catch {}
+    const preferences = [...(navigator.languages || []), navigator.language];
+    return preferences.map(supported).find(Boolean) || fallback;
+  }
+  let locale = preferredLanguage();
+
+  // Carry an explicit language through the multilingual portal without changing
+  // a visitor's saved choice or rewriting external links, downloads or anchors.
+  const portalPages = new Set([
+    'index.html', 'fullhdglass.html', 'fullhdglass-channel-selection.html',
+    'fullhdglass-infobars.html', 'piconhub.html', 'radio.html', 'youtube-warder.html', 'gsu.html'
+  ]);
+  const originalLinks = new WeakMap();
+  function syncLanguageLinks() {
+    const directory = new URL('.', location.href);
+    for (const anchor of document.querySelectorAll('a[href]')) {
+      const original = originalLinks.get(anchor) || anchor.getAttribute('href');
+      if (!original || original.startsWith('#') || anchor.hasAttribute('download')) continue;
+      const url = new URL(original, location.href);
+      if (!['http:', 'https:'].includes(url.protocol) || url.origin !== directory.origin ||
+          new URL('.', url).pathname !== directory.pathname ||
+          !portalPages.has(url.pathname.split('/').pop()) || url.searchParams.has('lang')) continue;
+      if (!linkedLanguage && !originalLinks.has(anchor)) continue;
+      originalLinks.set(anchor, original);
+      if (linkedLanguage) url.searchParams.set('lang', linkedLanguage);
+      anchor.setAttribute('href', linkedLanguage ? url.href : original);
+    }
+  }
   const labels = {
     download: ['Stiahnuť IPK', 'Download IPK', 'IPK herunterladen', 'Скачать IPK'],
     release: ['GitHub vydanie', 'GitHub release', 'GitHub-Release', 'Релиз GitHub'],
@@ -117,11 +153,10 @@
   }
 
   function language(next) {
-    locale = langs.includes(next) ? next : 'sk';
+    locale = supported(next) || fallback;
     root.lang = locale;
     root.dataset.language = locale;
     choice.value = locale;
-    try { localStorage.setItem('warder-language', locale); } catch {}
     for (const span of document.querySelectorAll('span.sk[lang],span.en[lang],span.de[lang],span.ru[lang]')) {
       span.hidden = span.lang !== locale;
     }
@@ -154,7 +189,18 @@
   document.addEventListener('click', (event) => {
     if (event.target.closest('.navlink') || !mast.contains(event.target)) menuOpen(false);
   });
-  choice.addEventListener('change', () => language(choice.value));
+  choice.addEventListener('change', () => {
+    const selected = supported(choice.value);
+    if (!selected) return;
+    try { localStorage.setItem(languageKey, selected); } catch {}
+    // Keep the new choice in shared links and across pages even without storage.
+    linkedLanguage = selected;
+    const url = new URL(location.href);
+    url.searchParams.set('lang', selected);
+    try { history.replaceState(history.state, '', url.href); } catch {}
+    syncLanguageLinks();
+    language(selected);
+  });
 
   const dialog = element('dialog', 'lightbox');
   const bar = element('div', 'lb-bar');
@@ -314,7 +360,8 @@
     clearMotion();
     bindPublishes();
     document.querySelector('#main')?.setAttribute('tabindex','-1');
-    language(locale);
+    language(preferredLanguage());
+    syncLanguageLinks();
     dispatchEvent(new Event('warder-assets'));
     reveal?.disconnect();
     for (const section of document.querySelectorAll('.deck,.detail-section,.detail-highlights')) reveal?.observe(section);
@@ -324,5 +371,6 @@
     }
   }
   addEventListener('warder-page', mount);
+  addEventListener('pageshow', event => { if (event.persisted) language(preferredLanguage()); });
   mount();
 })();
