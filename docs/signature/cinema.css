@@ -243,6 +243,17 @@
   filter:saturate(1.03) brightness(.93);
 }
 .home-page #glass .film-monitor-shot { display:none; }
+.home-page #glass .module-visual::before {
+  /* Use only the approved glass-screen motif; existing card typography and frame stay live. */
+  content:""; display:block; position:absolute; pointer-events:none; z-index:1;
+  inset:18% 4% -8%;
+  background:url("cinema/glass-menu-approved.png") 50% 20.16% / 124.9% 205.91% no-repeat;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 85%,transparent),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 85%,transparent),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);
+  mask-composite:intersect;
+}
+.home-page #glass .module-copy { position:relative; z-index:2; }
 .home-page .mast .brand>span,.home-page .film-end-brand>span {
   background:url("cinema/wordmark.webp") center center/100% 94% no-repeat;
   filter:grayscale(1) brightness(1.25);
