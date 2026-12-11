@@ -35,7 +35,7 @@
   transition:filter .25s, color .25s;
 }
 .home-page .mast .navlink .icon { width:calc(1.52 * var(--cv)); height:calc(1.52 * var(--cv)); }
-.home-page .mast .navlink.current,.home-page .mast .navlink:hover {
+.home-page .mast .navlink.current {
   background:var(--film-active) center center/100% 100% no-repeat;
   color:#fff; filter:brightness(1.12); text-shadow:0 0 8px #42c8ff;
 }
