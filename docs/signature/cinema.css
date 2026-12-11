@@ -242,6 +242,7 @@
   clip-path:polygon(0 1%,100% 6.2%,100% 86%,62% 86%,60% 100%,0 100%);
   filter:saturate(1.03) brightness(.93);
 }
+.home-page #glass .film-monitor-shot { display:none; }
 .home-page .mast .brand>span,.home-page .film-end-brand>span {
   background:url("cinema/wordmark.webp") center center/100% 94% no-repeat;
   filter:grayscale(1) brightness(1.25);
