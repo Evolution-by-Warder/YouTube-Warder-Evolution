@@ -533,6 +533,11 @@
   width:min(20.556%,calc(115.111% / var(--planet-count)));
 }
 .film-orbit .orbit-plane:not(.community-orbit-plane) .planet-link::after{width:127%;}
+@media(min-width:661px) and (max-width:930px) {
+  .film-orbit .orbit-plane:not(.community-orbit-plane) .planet-anchor{
+    width:min(16.111%,calc(90.223% / var(--planet-count)));
+  }
+}
 @media(max-width:660px) {
   .film-orbit .orbit-plane:not(.community-orbit-plane) .planet-anchor{width:37px;}
 }
