@@ -33,7 +33,7 @@
     const cards=[...catalog.querySelectorAll(":scope > article.module")].map(card=>{
       const a=card.querySelector("h3 a");
       const title=card.querySelector(".module-visual")?.getAttribute("aria-label")||a?.textContent;
-      const name=card.id==="gsu"?"GSU":title?.trim().replace(/^Warder\s+/i,"");
+      const name=card.id==="glass"?"FullHDGlass":card.id==="gsu"?"GSU":title?.trim().replace(/^Warder\s+/i,"");
       return {name,href:a?.getAttribute("href"),icon:iconFor[card.id],accent:getComputedStyle(card).getPropertyValue("--accent").trim()||"#73dcff"};
     }).filter(p=>p.href&&p.name);
     const config=hero.querySelector("#community-planets");
