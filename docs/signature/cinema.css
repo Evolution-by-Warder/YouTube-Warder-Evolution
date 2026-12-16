@@ -524,3 +524,30 @@
   opacity:.96;
   pointer-events:none;
 }
+
+/* Keep room between both tracks, their labels and the product cards. */
+.film-orbit.orbit-ready .o1{inset:15.15% 14%;}
+.film-orbit .orbit-plane:not(.community-orbit-plane) .planet-track{inset:14%;}
+.film-orbit .planet-anchor{width:clamp(25px,12.3%,58px);}
+.film-orbit .community-orbit-plane .community-anchor{width:clamp(21px,9.5%,48px);}
+.film-orbit .planet-link::after{width:115%;}
+.film-orbit .planet-link:not(:hover,:focus-visible){box-shadow:inset 0 0 0 2px #b0deff35,inset 0 -5px 10px #0009,0 0 7px var(--planet-accent),0 0 12px #238aff44;}
+.film-orbit .planet-name{max-width:none;white-space:nowrap;}
+@media (min-width:661px) {
+  .home-page .film-hero { height:calc(33.25 * var(--cv)); }
+}
+@media (max-width:930px) {
+  .film-orbit .planet-name{padding-inline:2px;}
+}
+@media(min-width:661px) and (max-width:930px) {
+  .film-orbit{width:37vw;left:14px;}
+  .home-page .film-hero{height:calc(41.1 * var(--cv));}
+  .film-title{left:42%;width:41%;}
+}
+@media(max-width:660px) {
+  .film-orbit{width:min(265px,76vw);left:15px;top:12px;}
+  .film-receiver{top:217px;width:33%;}
+}
+@media(max-width:930px) {
+  .film-orbit .planet-name{font-size:.47rem;}
+}
