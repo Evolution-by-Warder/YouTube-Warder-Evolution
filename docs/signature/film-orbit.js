@@ -43,17 +43,20 @@
       accent:a.dataset.color||"#8ac8ed",community:true
     })).filter(p=>p.name&&/^https:\/\//i.test(p.href)):[];
     hero.classList.add("orbit-rebuilding");
-    fillTrack(productsTrack,cards,0);
-    // Stagger the four outer markers between the six product markers.
-    fillTrack(communityTrack,communities,Math.PI/60);
+    fillTrack(productsTrack,cards);
+    // Use the gaps between inner planets, compensating for the outer ellipse’s 12° tilt.
+    fillTrack(communityTrack,communities,cards.length);
     hero.classList.toggle("orbit-ready",!!(cards.length||communities.length));
     void hero.offsetWidth;
     hero.classList.remove("orbit-rebuilding");
   }
-  function fillTrack(track,planets,phase){
+  function fillTrack(track,planets,innerCount=0){
     track.replaceChildren();track.style.setProperty("--planet-count",String(Math.max(1,planets.length)));
     planets.forEach((p,i)=>{
-      const angle=-Math.PI/2+phase+i*2*Math.PI/planets.length;
+      const turn=innerCount>=planets.length
+        ? (Math.floor(i*innerCount/planets.length)+.5)/innerCount-12/360
+        : i/planets.length;
+      const angle=-Math.PI/2+turn*2*Math.PI;
       const slot=document.createElement("div");slot.className="planet-anchor";
       if(p.community)slot.classList.add("community-anchor");
       slot.style.setProperty("--orbit-index",String(i));
