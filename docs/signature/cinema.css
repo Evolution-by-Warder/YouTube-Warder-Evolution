@@ -541,10 +541,12 @@
 }
 @media(min-width:661px) and (max-width:930px) {
   .film-orbit{width:37vw;left:14px;}
-  .home-page .film-hero{height:calc(40.5 * var(--cv));}
+  .home-page .film-hero{height:calc(41.1 * var(--cv));}
+  .film-title{left:42%;width:41%;}
 }
 @media(max-width:660px) {
   .film-orbit{width:min(265px,76vw);left:15px;top:12px;}
+  .film-receiver{top:217px;width:33%;}
 }
 @media(max-width:930px) {
   .film-orbit .planet-name{font-size:.47rem;}
