@@ -27,8 +27,9 @@
     const hero=document.querySelector(".film-orbit"), catalog=document.querySelector("#products .modules");
     if(!hero||!catalog){activeHero=null;return}
     if(activeHero===hero)return;
-    const track=hero.querySelector(".planet-track");
-    if(!track)return;
+    const productsTrack=hero.querySelector(".orbit-plane:not(.community-orbit-plane) .planet-track");
+    const communityTrack=hero.querySelector(".community-orbit-plane .planet-track");
+    if(!productsTrack||!communityTrack)return;
     activeHero=hero;
     const cards=[...catalog.querySelectorAll(":scope > article.module")].map(card=>{
       const a=card.querySelector("h3 a");
@@ -41,11 +42,18 @@
       name:a.textContent.trim(),href:a.getAttribute("href"),symbol:a.dataset.symbol||"↗",
       accent:a.dataset.color||"#8ac8ed",community:true
     })).filter(p=>p.name&&/^https:\/\//i.test(p.href)):[];
-    cards.push(...communities.slice(0,Math.max(0,(Number(config?.dataset.targetCount)||8)-cards.length)));
     hero.classList.add("orbit-rebuilding");
-    track.replaceChildren();track.style.setProperty("--planet-count",String(Math.max(1,cards.length)));
-    cards.forEach((p,i)=>{
-      const angle=-Math.PI/2+i*2*Math.PI/cards.length;
+    fillTrack(productsTrack,cards,0);
+    // Stagger the four outer markers between the six product markers.
+    fillTrack(communityTrack,communities,Math.PI/60);
+    hero.classList.toggle("orbit-ready",!!(cards.length||communities.length));
+    void hero.offsetWidth;
+    hero.classList.remove("orbit-rebuilding");
+  }
+  function fillTrack(track,planets,phase){
+    track.replaceChildren();track.style.setProperty("--planet-count",String(Math.max(1,planets.length)));
+    planets.forEach((p,i)=>{
+      const angle=-Math.PI/2+phase+i*2*Math.PI/planets.length;
       const slot=document.createElement("div");slot.className="planet-anchor";
       if(p.community)slot.classList.add("community-anchor");
       slot.style.setProperty("--orbit-index",String(i));
@@ -59,10 +67,7 @@
       const label=document.createElement("span");label.className="planet-name";label.textContent=p.name;
       a.append(symbol,label);counter.append(a);slot.append(counter);track.append(slot);
     });
-    track.hidden=!cards.length;
-    hero.classList.toggle("orbit-ready",!!cards.length);
-    void track.offsetWidth;
-    hero.classList.remove("orbit-rebuilding");
+    track.hidden=!planets.length;
   }
   addEventListener("warder-page",mount);
   mount();

@@ -458,6 +458,13 @@
 .film-orbit.orbit-ready .o1{inset:13.6% 13%;}
 .film-orbit.orbit-ready .o2{inset:21%;}
 .film-orbit.orbit-ready .o3{inset:5.7% 5%;}
+/* Trace the outer ellipse (o3). Cancel the tilt and stretch on its labels. */
+.film-orbit .community-orbit-plane {transform:translate(-50%,-50%) rotate(12deg) scaleY(.94658);}
+.film-orbit .community-orbit-plane .planet-track {inset:5%;}
+.film-orbit .community-orbit-plane .planet-link {transform:scaleY(1.0564356) rotate(-12deg);}
+@media(max-width:660px) {
+  .film-orbit .community-orbit-plane .community-anchor {width:clamp(23px,6.8vw,30px);}
+}
 @media (min-width:661px) {
   .home-page .film-hero { height:calc(31.0 * var(--cv)); }
   .cinema-floor {top:calc(42.55 * var(--cv));}
@@ -474,7 +481,7 @@
   .film-orbit {width:29vw;left:1.6vw;top:-.25vw;}
 }
 @media(max-width:660px) {
-  .film-orbit{width:min(252px,61vw);left:6px;top:15px;}
+  .film-orbit{width:min(252px,61vw);left:11px;top:15px;}
   .home-page .film-hero{height:481px;}
   .film-title{top:278px;}
   .film-world{height:568px;}
