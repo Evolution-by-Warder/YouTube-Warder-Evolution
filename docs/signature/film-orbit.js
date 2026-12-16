@@ -32,7 +32,9 @@
     activeHero=hero;
     const cards=[...catalog.querySelectorAll(":scope > article.module")].map(card=>{
       const a=card.querySelector("h3 a");
-      return {name:card.querySelector(".module-visual")?.getAttribute("aria-label")||a?.textContent.trim(),href:a?.getAttribute("href"),icon:iconFor[card.id],accent:getComputedStyle(card).getPropertyValue("--accent").trim()||"#73dcff"};
+      const title=card.querySelector(".module-visual")?.getAttribute("aria-label")||a?.textContent;
+      const name=title?.trim().replace(/^Warder\s+/i,"");
+      return {name,href:a?.getAttribute("href"),icon:iconFor[card.id],accent:getComputedStyle(card).getPropertyValue("--accent").trim()||"#73dcff"};
     }).filter(p=>p.href&&p.name);
     const config=hero.querySelector("#community-planets");
     const communities=config?[...config.content.querySelectorAll("a[href]")].map(a=>({
