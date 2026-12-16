@@ -126,8 +126,8 @@
         const logo = (customLogo || product.querySelector('.original-art')).cloneNode(false);
         logo.className = '';
         logo.alt = '';
-        const nameWithVersion = () => {
-          const title = element('h3', '', name + ' ');
+        const nameWithVersion = (label = name) => {
+          const title = element('h3', '', label + ' ');
           title.append(element('span', 'ver', version));
           return title;
         };
@@ -136,7 +136,7 @@
         row.append(logo, nameWithVersion(), actions);
         downloads.append(row);
         const update = element('article', 'update-row');
-        update.append(nameWithVersion(), link(release, 'notes'));
+        update.append(nameWithVersion(product.dataset.newsTitle || name), link(release, 'notes'));
         updates.append(update);
       }
     }
