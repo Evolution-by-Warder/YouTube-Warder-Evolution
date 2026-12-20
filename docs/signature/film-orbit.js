@@ -21,7 +21,7 @@
     }
     return svg;
   }
-  const iconFor={glass:"display",picon:"grid",radio:"radio",youtube:"play",gsu:"gear",livetv:"display"};
+  const iconFor={glass:"display",picon:"grid",radio:"radio",youtube:"play",gsu:"gear",livetv:"display",mediaportal:"play"};
   let activeHero=null;
   function mount(){
     const hero=document.querySelector(".film-orbit"), catalog=document.querySelector("#products .modules");

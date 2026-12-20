@@ -49,7 +49,7 @@
   // a visitor's saved choice or rewriting external links, downloads or anchors.
   const portalPages = new Set([
     'index.html', 'fullhdglass.html', 'fullhdglass-channel-selection.html',
-    'fullhdglass-infobars.html', 'piconhub.html', 'radio.html', 'youtube-warder.html', 'gsu.html'
+    'fullhdglass-infobars.html', 'piconhub.html', 'radio.html', 'youtube-warder.html', 'gsu.html', 'livetv.html', 'mediaportal.html'
   ]);
   const originalLinks = new WeakMap();
   function syncLanguageLinks() {
