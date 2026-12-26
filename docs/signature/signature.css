@@ -64,3 +64,13 @@ html,body{overflow-x:clip}
   background-repeat:no-repeat,repeat;
   background-size:100% 100%,133px 133px;
 }
+
+/* Carry the same genuine Warder texture through the final site footer. */
+.footer{
+  border-top:1px solid #a47b43;
+  box-shadow:0 -1px 5px #b1813f25;
+  background-color:#211b13;
+  background-image:linear-gradient(180deg,rgba(161,110,41,.07),rgba(0,0,0,.14)),var(--warder-panel-image);
+  background-repeat:no-repeat,repeat;
+  background-size:100% 100%,133px 133px;
+}
