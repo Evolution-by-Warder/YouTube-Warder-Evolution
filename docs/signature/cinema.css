@@ -567,3 +567,108 @@
 @media(max-width:350px) {
   .film-orbit .orbit-plane:not(.community-orbit-plane) .planet-link::after{width:115%;}
 }
+
+/* Product solar system — four coloured planets, six moons of Media Portal,
+   and the four independent, smaller community planets on the outer orbit. */
+.film-orbit {
+  --moon-period:20s;
+}
+.film-orbit .planet-counter {position:relative;}
+.film-orbit .planet-link {
+  /* Sculpted, planet-specific glass globe instead of a single blue surface. */
+  background:
+    radial-gradient(ellipse at 29% 21%,#fffaffd9 0%,#ffffff4d 8%,transparent 23%),
+    radial-gradient(ellipse at 71% 75%,#000b 0%,transparent 54%),
+    repeating-linear-gradient(165deg,transparent 0 12%,#ffffff0d 14%,transparent 17% 26%),
+    radial-gradient(circle at 34% 29%,color-mix(in srgb,var(--planet-accent),white 16%) 0%,
+      color-mix(in srgb,var(--planet-accent),#080f20 42%) 33%,
+      color-mix(in srgb,var(--planet-accent),#030609 76%) 69%,#020509 100%);
+}
+.film-orbit .planet-link::before {
+  inset:5%;border-color:#ffffff30;
+  box-shadow:inset 2px 3px 4px #ffffff38,inset -2px -3px 7px #0009;
+}
+.film-orbit .planet-link:not(:hover,:focus-visible) {
+  box-shadow:inset 0 0 0 1px #ffffff4d,inset 0 -7px 10px #000a,
+             0 0 9px color-mix(in srgb,var(--planet-accent),transparent 16%),
+             0 0 18px color-mix(in srgb,var(--planet-accent),transparent 72%);
+}
+.film-orbit .planet-link .planet-symbol {
+  color:color-mix(in srgb,var(--planet-accent),#fff 70%);
+  filter:drop-shadow(0 1px 1px #000b) drop-shadow(0 0 3px var(--planet-accent));
+}
+.film-orbit .planet-link .planet-symbol svg {stroke-width:1.85;}
+.film-orbit .planet-name {
+  background:linear-gradient(color-mix(in srgb,var(--planet-accent),#09121e 79%),#050a11f5);
+  border-color:color-mix(in srgb,var(--planet-accent),transparent 44%);
+}
+/* A mini-orbit remains centred on the moving, upright Media Portal counter.
+   It is a sibling, not an anchor nested in an anchor. */
+.film-orbit .portal-planet-anchor {z-index:5;}
+.film-orbit .portal-planet-anchor .planet-link {z-index:2;}
+.film-orbit .portal-moons {
+  position:absolute; width:160%;height:160%;left:50%;top:50%;
+  transform:translate(-50%,-50%) scaleY(1.07527);
+  z-index:3; pointer-events:none; isolation:isolate;
+}
+.film-orbit .portal-moons::before {
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:1px solid #e8b65f9c;box-shadow:0 0 7px #e6a84d66,inset 0 0 6px #ffbd3e28;
+  background:radial-gradient(circle,transparent 67%,#d89b2f14 69%,transparent 71%);
+}
+.film-orbit .moon-track {
+  position:absolute;inset:0;pointer-events:none;
+  animation:warder-orbit var(--moon-period) linear infinite;
+}
+.film-orbit .moon-anchor {
+  position:absolute;left:var(--moon-x);top:var(--moon-y);
+  width:22%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;
+}
+.film-orbit .moon-counter {
+  width:100%;height:100%;animation:warder-orbit var(--moon-period) linear infinite reverse;
+  pointer-events:none;
+}
+.film-orbit .moon-link {
+  position:relative;display:grid;place-items:center;
+  width:100%;height:100%;border-radius:50%;text-decoration:none;pointer-events:auto;
+  border:1px solid color-mix(in srgb,var(--moon-accent),white 14%);
+  outline-offset:3px;
+  background:
+    radial-gradient(ellipse at 30% 20%,#fff9 0%,transparent 28%),
+    radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--moon-accent),white 5%) 0%,
+      color-mix(in srgb,var(--moon-accent),#151012 35%) 38%,#100c0b 100%);
+  box-shadow:inset 0 -2px 4px #000c,0 0 6px color-mix(in srgb,var(--moon-accent),transparent 26%);
+}
+.film-orbit .moon-link::after {content:"";position:absolute;inset:-3px;border-radius:50%;}
+.film-orbit .moon-symbol {
+  display:block;width:70%;height:70%;color:#fff7e6;
+  filter:drop-shadow(0 1px 1px #000e);pointer-events:none;
+}
+.film-orbit .moon-symbol svg {display:block;width:100%;height:100%;stroke-width:1.85;}
+.film-orbit .moon-name {
+  display:none;position:absolute;left:50%;bottom:calc(100% + 5px);
+  transform:translateX(-50%);padding:3px 6px;
+  white-space:nowrap;line-height:1.2;font-size:clamp(9px,2.1cqi,13px);
+  font-weight:700;color:#fff4d8;background:#100b06f4;border-radius:6px;
+  border:1px solid #dcb365;box-shadow:0 2px 8px #000a;
+  pointer-events:none;z-index:10;
+}
+.film-orbit .moon-link:is(:hover,:focus-visible) {background-color:#ffffbe;box-shadow:0 0 0 2px #fff3cc,0 0 14px var(--moon-accent);}
+.film-orbit .moon-link:is(:hover,:focus-visible) .moon-name {display:block;}
+.film-orbit .moon-anchor:has(.moon-link:is(:hover,:focus-visible)){z-index:20;}
+.film-orbit:has(.moon-link:is(:hover,:focus-visible)) :is(.planet-track,.planet-counter,.orbit,.planet-link,.moon-track,.moon-counter),
+.film-orbit:has(.planet-link:is(:hover,:focus-visible)) :is(.moon-track,.moon-counter),
+.film-orbit.orbit-paused :is(.moon-track,.moon-counter) {animation-play-state:paused;}
+.film-orbit .community-orbit-plane .community-anchor {width:clamp(19px,8.5%,42px);}
+.film-orbit .community-planet .planet-symbol {font-size:clamp(8px,2.8cqi,15px);}
+.film-orbit .community-planet .planet-name {font-size:clamp(6px,1.65cqi,9px);}
+@media(max-width:660px) {
+  .film-orbit .portal-moons {width:157%;height:157%;}
+  .film-orbit .moon-anchor {width:24%;}
+  .film-orbit .moon-link::after {inset:-4px;}
+  .film-orbit .moon-name {font-size:10px;}
+  .film-orbit .community-orbit-plane .community-anchor {width:clamp(20px,7vw,27px);}
+}
+@media(prefers-reduced-motion:reduce) {
+  .film-orbit .moon-track,.film-orbit .moon-counter {animation:none!important;}
+}
