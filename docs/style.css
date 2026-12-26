@@ -15,3 +15,5 @@ footer{border-top:1px solid var(--border);padding:22px 0 36px;color:var(--muted)
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}ul{padding-left:24px}li+li{margin-top:8px}
 .small{font-size:.89rem}code{overflow-wrap:anywhere;color:#f4dbaa}hr{border:0;border-top:1px solid var(--border);margin:35px 0}
 @media(max-width:650px){.wrap{padding:0 18px}main{padding-top:38px}nav{align-items:flex-start}nav .links{gap:12px}}
+
+footer{border-top:1px solid #a47b43;background-color:#211b13;background-image:linear-gradient(180deg,rgba(161,110,41,.07),rgba(0,0,0,.14)),url("signature/art/warder-panel-texture.png");background-repeat:no-repeat,repeat;background-size:100% 100%,133px 133px}
