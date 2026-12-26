@@ -79,7 +79,7 @@
 .home-page .film-title h1 {
   display:block; width:87%; height:calc(8.0 * var(--cv)); margin:calc(.1 * var(--cv)) 0 0;
 }
-.film-title .film-wordmark { width:100%; height:100%; object-fit:fill; filter:drop-shadow(0 4px 4px #0b0906); }
+.film-title .film-wordmark { width:100%; height:100%; object-fit:fill; filter:drop-shadow(0 4px 4px #010710); }
 .film-brief { position:absolute; width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
 .home-page .film-badges {
   width:87%; margin:calc(3.16 * var(--cv)) 0 0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:calc(1.45 * var(--cv));
@@ -699,19 +699,10 @@
 }
 .home-page .mast .navlink.current{color:#fff3dc;text-shadow:0 0 7px #e6ba71;}
 .home-page .locale,.home-page .locale select{background:#12100c;color:#f5e1bd;border-color:#785c39;}
-.home-page .film-title .film-wordmark{
-  filter:sepia(.82) saturate(1.37) hue-rotate(-7deg) drop-shadow(0 4px 4px #070503);
-}
-.home-page .film-receiver .receiver-screen-wordmark {
-  filter:sepia(.85) saturate(1.5) hue-rotate(-7deg) drop-shadow(0 0 4px #b68442);
-}
 .home-page .cinema-end{
   background-color:#372615;
   background-blend-mode:luminosity;
   color:#f4e4cb;
-}
-.home-page .film-end-brand>span{
-  filter:grayscale(1) sepia(.6) saturate(1.2) brightness(1.25);
 }
 .home-page .film-orbit .orbit-emblem img{
   /* Keep the genuine Warder skull colours; only warm its ambient glow. */
